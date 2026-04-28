@@ -1,0 +1,37 @@
+AUTH & RBAC
+JWT issued on login. Middleware verifies token.
+Role middleware enforces teacher/principal permissions.
+
+UPLOAD
+Multer stores files locally. Validation enforces:
+- jpg/png/gif only
+- size <= MAX_FILE_SIZE_MB
+
+APPROVAL
+Lifecycle: pending → approved/rejected with reason.
+Only principal can approve/reject.
+
+SCHEDULING
+Filter:
+- status=approved
+- within [start_time, end_time]
+- by teacher (+ optional subject)
+
+Rotation:
+durationMs = duration * 60 * 1000
+index = floor(now / durationMs) % list.length
+
+SUBJECT-BASED
+Rotation is computed per subject (query param or grouping).
+
+DB DESIGN
+Users, Content (with subject, file meta, scheduling fields).
+Content Slots/Schedule simplified using fields (documented).
+
+MIDDLEWARE
+auth, role, upload, errorHandler.
+
+SCALABILITY
+- Cache /content/live (Redis)
+- Rate limit public API
+- Queue for heavy uploads/approvals
